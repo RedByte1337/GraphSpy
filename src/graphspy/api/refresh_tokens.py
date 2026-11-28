@@ -48,8 +48,8 @@ def add_refresh_token():
 def refresh_to_access_token():
 
     refresh_token_id = request.form.get("refresh_token_id", "")
-    client_id = request.form.get("client_id", "defined_in_token")
-    resource = request.form.get("resource", "defined_in_token")
+    client_id = request.form.get("client_id") or "defined_in_token"
+    resource = request.form.get("resource") or "defined_in_token"
     scope = (
         request.form.get("scope")
         or "https://graph.microsoft.com/.default openid offline_access"

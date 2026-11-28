@@ -134,13 +134,13 @@ def refresh_to_access_token(
             "SELECT resource FROM refreshtokens WHERE id = ?",
             [refresh_token_id],
             one=True,
-        )[0]
+        )[0] or "https://graph.microsoft.com"
     if client_id == "defined_in_token":
         client_id = connection.query_db(
             "SELECT client_id FROM refreshtokens WHERE id = ?",
             [refresh_token_id],
             one=True,
-        )[0]
+        )[0] or "d3590ed6-52b3-4102-aeff-aad2292ab01c" # Microsoft Office
 
     body = {
         "client_id": client_id,
@@ -155,7 +155,12 @@ def refresh_to_access_token(
         body["scope"] = scope
         url += "/oauth2/v2.0/token"
 
-    response = gspy_requests.post(url, data=body, headers={"User-Agent": ua.get()})
+    headers = {
+        "User-Agent": ua.get(),
+        "Origin": "https://login.microsoftonline.com"
+    }
+
+    response = gspy_requests.post(url, data=body, headers=headers)
     if response.status_code != 200:
         return {parse_token_endpoint_error(response)}
 
