@@ -4,6 +4,6 @@
     "builder": "python"
   },
   "deploy": {
-    "startCommand": "python your_main_script.py"
+    "startCommand": "graphspy"
   }
 }
