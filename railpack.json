@@ -1,0 +1,10 @@
+{
+  "$schema": "https://railpack.com/schema.json",
+  "build": {
+    "builder": "dockerfile",
+    "dockerfile": "Dockerfile"
+  },
+  "deploy": {
+    "startCommand": "gunicorn -b 0.0.0.0:$PORT app:app"
+  }
+}
