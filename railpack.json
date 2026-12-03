@@ -1,0 +1,9 @@
+{
+  "$schema": "https://railpack.com/schema.json",
+  "build": {
+    "builder": "python"
+  },
+  "deploy": {
+    "startCommand": "graphspy"
+  }
+}
